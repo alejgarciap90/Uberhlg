@@ -1,3 +1,555 @@
-EN MANTENIMIENTO
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <title>Holguín Transport | Solicita tu viaje</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #F0F4F8;
+            font-family: 'Quicksand', sans-serif;
+            color: #1A2C3E;
+            padding: 20px 16px 40px;
+        }
+        .app-container {
+            max-width: 550px;
+            margin: 0 auto;
+            background: #FFFFFF;
+            border-radius: 48px 48px 40px 40px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #0A2F44 0%, #1C4E6F 100%);
+            padding: 24px 24px 20px;
+            text-align: center;
+            border-bottom: 1px solid #C9A03D;
+        }
+        .logo-area {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: #C9A03D;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .logo-icon i {
+            font-size: 30px;
+            color: #FFFFFF;
+        }
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #FFFFFF;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            letter-spacing: -0.5px;
+        }
+        .logo-text p {
+            font-size: 0.7rem;
+            color: #C9A03D;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .daily-summary-card {
+            background: #F8F9FC;
+            margin: 20px 20px 0 20px;
+            padding: 16px 20px;
+            border-radius: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #E2E8F0;
+        }
+        .summary-stats { display: flex; gap: 24px; }
+        .stat-value { font-size: 1.7rem; font-weight: 800; color: #0A2F44; line-height: 1; }
+        .stat-label { font-size: 0.7rem; font-weight: 600; color: #5A6E7A; }
+        .summary-icon i { font-size: 2.2rem; color: #C9A03D; }
+        .tabs {
+            display: flex;
+            margin: 20px 20px 0 20px;
+            gap: 12px;
+            border-bottom: 2px solid #E2E8F0;
+        }
+        .tab-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            padding: 12px 0;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #5A6E7A;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            border-radius: 30px 30px 0 0;
+        }
+        .tab-btn i { margin-right: 8px; }
+        .tab-btn.active {
+            color: #0A2F44;
+            background: #FFFFFF;
+            border-bottom: 3px solid #C9A03D;
+        }
+        .tab-content { display: none; padding: 24px 20px 30px; animation: fade 0.25s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fade { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: translateY(0);} }
+        .form-group { margin-bottom: 18px; }
+        label { font-weight: 600; display: block; margin-bottom: 6px; color: #1A2C3E; font-size: 0.85rem; }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 60px;
+            border: 1.5px solid #E2E8F0;
+            background: #FFFFFF;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.9rem;
+        }
+        textarea { border-radius: 24px; resize: vertical; }
+        input:focus, select:focus, textarea:focus {
+            border-color: #C9A03D;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(201,160,61,0.2);
+        }
+        .total-price {
+            background: #F0F4F8;
+            padding: 12px 16px;
+            border-radius: 50px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #0A2F44;
+        }
+        .btn {
+            background: #C9A03D;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: 800;
+            font-family: 'Quicksand', sans-serif;
+            color: #FFFFFF;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+            transition: 0.2s;
+            margin-top: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .btn:hover { background: #B28B2E; }
+        .btn-secondary { background: #E2E8F0; color: #1A2C3E; }
+        .ride-list { margin-top: 28px; border-top: 2px dashed #E2E8F0; padding-top: 16px; }
+        .ride-card {
+            background: #F8F9FC;
+            border-radius: 28px;
+            padding: 14px 18px;
+            margin-bottom: 12px;
+            border-left: 6px solid #C9A03D;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .ride-card h4 { font-size: 1rem; font-weight: 800; display: flex; justify-content: space-between; }
+        .ride-card p { font-size: 0.75rem; color: #5A6E7A; margin-top: 6px; }
+        .ride-actions { margin-top: 10px; display: flex; gap: 10px; }
+        .ride-actions button { background: none; border: none; font-size: 0.8rem; cursor: pointer; color: #0A2F44; font-weight: bold; }
+        .price-list-grid { display: flex; flex-direction: column; gap: 10px; }
+        .price-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #E2E8F0; font-weight: 500; }
+        .price-name { font-weight: 700; }
+        .price-amount { color: #C9A03D; font-weight: 800; }
+        .date-nav { margin-bottom: 14px; display: flex; gap: 8px; align-items: center; }
+        .small-input { flex: 1; }
+        footer { font-size: 0.6rem; text-align: center; padding: 14px; color: #8A9AAA; }
+        i { margin-right: 5px; }
+        .note-wa { background: #E8F0FE; padding: 8px; border-radius: 20px; font-size: 0.7rem; text-align: center; margin-top: 12px; color: #1A2C3E; }
+        .vehicle-options { display: flex; gap: 12px; flex-wrap: wrap; }
+        .vehicle-option {
+            flex: 1;
+            min-width: 100px;
+            background: #F8F9FC;
+            border: 1px solid #E2E8F0;
+            border-radius: 60px;
+            padding: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.1s;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .vehicle-option.selected { background: #C9A03D; color: white; border-color: #C9A03D; }
+        input[type="number"] { -moz-appearance: textfield; }
+        .fixed-channel-badge {
+            background: #E2E8F0;
+            text-align: center;
+            padding: 6px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            margin: 12px 20px 0 20px;
+            color: #0A2F44;
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="header">
+        <div class="logo-area">
+            <div class="logo-icon">
+                <i class="fas fa-car"></i>
+            </div>
+            <div class="logo-text">
+                <h1>Holguín Transport</h1>
+                <p>CONDUCTORES EN LÍNEA</p>
+            </div>
+        </div>
+    </div>
 
-VOLVEMOS PRONTO
+    <div class="fixed-channel-badge">
+        <i class="fab fa-whatsapp"></i> Las solicitudes se envían al grupo oficial de conductores
+    </div>
+
+    <div class="daily-summary-card">
+        <div class="summary-stats">
+            <div class="stat"><div class="stat-value" id="todayCount">0</div><div class="stat-label">Viajes hoy</div></div>
+            <div class="stat"><div class="stat-value" id="todayIncome">0 CUP</div><div class="stat-label">Monto estimado</div></div>
+        </div>
+        <div class="summary-icon"><i class="fas fa-calendar-day"></i></div>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="solicitar"><i class="fas fa-taxi"></i> Solicitar viaje</button>
+        <button class="tab-btn" data-tab="precios"><i class="fas fa-tag"></i> Tarifas</button>
+        <button class="tab-btn" data-tab="historial"><i class="fas fa-history"></i> Mis viajes</button>
+    </div>
+
+    <!-- TAB SOLICITAR VIAJE -->
+    <div id="solicitar" class="tab-content active">
+        <div class="form-group">
+            <label><i class="fas fa-user"></i> Tu nombre</label>
+            <input type="text" id="clientName" placeholder="Ej: Carlos Pérez" autocomplete="off">
+        </div>
+        <div class="form-group">
+            <label><i class="fas fa-phone"></i> Tu número de teléfono (para que el conductor te contacte)</label>
+            <input type="tel" id="clientPhone" placeholder="Ej: 525512345678" autocomplete="off">
+        </div>
+        <div class="form-group">
+            <label><i class="fas fa-map-marker-alt"></i> Origen (dirección o punto de referencia)</label>
+            <input type="text" id="origin" placeholder="Ej: Aeropuerto, Calle 5ta, etc.">
+        </div>
+        <div class="form-group">
+            <label><i class="fas fa-flag-checkered"></i> Destino</label>
+            <input type="text" id="destination" placeholder="Ej: Plaza Central, Hotel Holguín...">
+        </div>
+        <div class="form-group">
+            <label><i class="fas fa-calendar"></i> Fecha del viaje</label>
+            <input type="date" id="rideDate">
+        </div>
+        <div class="form-group">
+            <label><i class="fas fa-clock"></i> Hora deseada</label>
+            <select id="rideTime"></select>
+        </div>
+        <div class="form-group">
+            <label><i class="fas fa-car"></i> Tipo de vehículo</label>
+            <div class="vehicle-options" id="vehicleOptions">
+                <div class="vehicle-option" data-vehicle="Carro">🚗 Carro</div>
+                <div class="vehicle-option" data-vehicle="Moto">🛵 Moto</div>
+                <div class="vehicle-option" data-vehicle="Triciclo">🚲💨 Triciclo</div>
+                <div class="vehicle-option" data-vehicle="Bicitaxi">🚲 Bicitaxi</div>
+            </div>
+            <input type="hidden" id="selectedVehicle" value="Carro">
+        </div>
+        <div class="form-group">
+            <label><i class="fas fa-users"></i> Pasajeros</label>
+            <input type="number" id="passengers" min="1" max="6" value="1">
+        </div>
+        <div class="form-group">
+            <label><i class="fas fa-comment"></i> Comentarios adicionales (opcional)</label>
+            <textarea id="comments" rows="2" placeholder="Ej: Llevo maleta, necesito silla de bebé, etc."></textarea>
+        </div>
+        <div class="form-group total-price" id="priceEstimateDisplay">
+            Tarifa estimada: Calculando...
+        </div>
+        <button class="btn" id="saveRideBtn"><i class="fab fa-whatsapp"></i> Solicitar viaje y enviar a conductores</button>
+        
+        <div class="note-wa">
+            <i class="fab fa-whatsapp"></i> Al solicitar, se enviará un mensaje automático al grupo de WhatsApp de los conductores. Ellos te contactarán directamente al número que ingresaste.
+        </div>
+    </div>
+
+    <!-- TAB TARIFAS -->
+    <div id="precios" class="tab-content">
+        <div class="price-list-grid" id="priceListContainer"></div>
+        <div class="inline-code-note" style="margin-top:20px; background:#F0F4F8; border-radius:20px; padding:12px; text-align:center; font-size:0.75rem;">
+            <i class="fas fa-edit"></i> Estos precios son de referencia. El conductor confirmará el monto final.
+        </div>
+    </div>
+
+    <!-- TAB HISTORIAL -->
+    <div id="historial" class="tab-content">
+        <div id="ridesHistoryContainer"></div>
+    </div>
+    <footer>📱 Sin internet funciona localmente · Todas las solicitudes van al grupo oficial de conductores</footer>
+</div>
+
+<script>
+    // NÚMERO DE WHATSAPP DONDE LLEGAN LAS SOLICITUDES (GRUPO DE CONDUCTORES) - FIJO
+    const WA_DRIVERS_NUMBER = "529622881542";  // Número: +529622881542
+    
+    // TARIFAS DE REFERENCIA (sin adicional por maleta)
+    const TARIFAS = [
+        { name: "Trayecto corto (hasta 5 km)", price: 200 },
+        { name: "Trayecto mediano (5-15 km)", price: 400 },
+        { name: "Trayecto largo (15-30 km)", price: 700 },
+        { name: "Trayecto extra largo (+30 km)", price: 1000 },
+        { name: "Espera por hora adicional", price: 150 },
+        { name: "Recargo nocturno (22:00 - 06:00)", price: 100 }
+    ];
+
+    // VEHÍCULOS CON CAPACIDADES ACTUALIZADAS
+    const vehiclesData = {
+        "Carro": { maxPassengers: 6, factor: 1.0, icon: "🚗" },
+        "Moto": { maxPassengers: 1, factor: 0.6, icon: "🛵" },
+        "Triciclo": { maxPassengers: 8, factor: 0.7, icon: "🚲💨" },
+        "Bicitaxi": { maxPassengers: 2, factor: 0.5, icon: "🚲" }
+    };
+
+    // ---------- SELECCIÓN DE VEHÍCULO ----------
+    let selectedVehicle = "Carro";
+    const vehicleDivs = document.querySelectorAll('.vehicle-option');
+    vehicleDivs.forEach(div => {
+        div.addEventListener('click', () => {
+            vehicleDivs.forEach(d => d.classList.remove('selected'));
+            div.classList.add('selected');
+            selectedVehicle = div.getAttribute('data-vehicle');
+            document.getElementById('selectedVehicle').value = selectedVehicle;
+            const maxPax = vehiclesData[selectedVehicle].maxPassengers;
+            const passengersInput = document.getElementById('passengers');
+            passengersInput.max = maxPax;
+            if (parseInt(passengersInput.value) > maxPax) {
+                passengersInput.value = maxPax;
+            }
+            updatePriceEstimate();
+        });
+    });
+
+    // ---------- ESTIMACIÓN DE PRECIO ----------
+    function getRandomBasePrice() {
+        return Math.floor(Math.random() * (800 - 200 + 1) + 200);
+    }
+    function updatePriceEstimate() {
+        let base = getRandomBasePrice();
+        let factor = vehiclesData[selectedVehicle].factor;
+        let total = Math.round(base * factor);
+        document.getElementById('priceEstimateDisplay').innerHTML = `<i class="fas fa-coins"></i> Tarifa estimada: ${total} - ${total+100} CUP (aprox)`;
+        return total;
+    }
+    document.getElementById('passengers').addEventListener('change', updatePriceEstimate);
+    
+    // ---------- GESTIÓN DE SOLICITUDES ----------
+    let rides = [];
+    function saveRides() {
+        localStorage.setItem('holguinTransportRides', JSON.stringify(rides));
+    }
+    function loadRidesFromStorage() {
+        const stored = localStorage.getItem('holguinTransportRides');
+        if (stored) {
+            rides = JSON.parse(stored);
+        } else {
+            const today = new Date().toISOString().split('T')[0];
+            rides = [
+                { id: Date.now()+1, clientName: "Carlos Pérez", clientPhone: "525512345678", origin: "Vedado", destination: "Plaza Vieja", date: today, time: "10:00", vehicle: "Carro", passengers: 3, comments: "", totalEstimate: 450, timestamp: Date.now() },
+                { id: Date.now()+2, clientName: "Laura Gómez", clientPhone: "525598765432", origin: "Aeropuerto", destination: "Miramar", date: today, time: "14:30", vehicle: "Bicitaxi", passengers: 2, comments: "", totalEstimate: 350, timestamp: Date.now() }
+            ];
+            saveRides();
+        }
+        renderAll();
+    }
+
+    function renderAll() {
+        renderTodaySummary();
+        renderRidesHistory();
+        renderPriceList();
+    }
+
+    function renderTodaySummary() {
+        const today = new Date().toISOString().split('T')[0];
+        const viajesHoy = rides.filter(r => r.date === today);
+        document.getElementById('todayCount').innerText = viajesHoy.length;
+        const totalMoney = viajesHoy.reduce((sum, r) => sum + (r.totalEstimate || 0), 0);
+        document.getElementById('todayIncome').innerHTML = `${totalMoney} CUP`;
+    }
+
+    function renderRidesHistory() {
+        const container = document.getElementById('ridesHistoryContainer');
+        if (!container) return;
+        if (rides.length === 0) {
+            container.innerHTML = `<div style="text-align:center; padding:30px;">📭 No has solicitado ningún viaje aún.</div>`;
+            return;
+        }
+        container.innerHTML = '';
+        [...rides].reverse().forEach(ride => {
+            const card = document.createElement('div');
+            card.className = 'ride-card';
+            const vehicleIcon = vehiclesData[ride.vehicle]?.icon || "🚗";
+            card.innerHTML = `
+                <h4><span>${escapeHtml(ride.clientName)}</span> <span>${ride.totalEstimate} CUP</span></h4>
+                <p><i class="fas fa-phone"></i> ${escapeHtml(ride.clientPhone)}</p>
+                <p><i class="fas fa-map-marker-alt"></i> ${escapeHtml(ride.origin)} → ${escapeHtml(ride.destination)}</p>
+                <p><i class="far fa-calendar"></i> ${ride.date} a las ${ride.time} | ${vehicleIcon} ${ride.vehicle} | 👥 ${ride.passengers} pasaj.</p>
+                ${ride.comments ? `<p><i class="fas fa-comment"></i> ${escapeHtml(ride.comments)}</p>` : ''}
+                <div class="ride-actions">
+                    <button class="resend-ride" data-id="${ride.id}"><i class="fab fa-whatsapp"></i> Reenviar a conductores</button>
+                    <button class="delete-ride" data-id="${ride.id}"><i class="fas fa-trash"></i> Eliminar</button>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+        document.querySelectorAll('.resend-ride').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = parseInt(btn.dataset.id);
+                const ride = rides.find(r => r.id === id);
+                if (ride) sendRideToWhatsApp(ride);
+            });
+        });
+        document.querySelectorAll('.delete-ride').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                if(confirm("¿Eliminar esta solicitud del historial?")) {
+                    const id = parseInt(btn.dataset.id);
+                    rides = rides.filter(r => r.id !== id);
+                    saveRides();
+                    renderAll();
+                }
+            });
+        });
+    }
+
+    function sendRideToWhatsApp(ride) {
+        const vehicleIcon = vehiclesData[ride.vehicle]?.icon || "🚗";
+        let message = `🚖 *NUEVA SOLICITUD DE VIAJE* 🚖\n\n👤 *Cliente:* ${ride.clientName}\n📞 *Teléfono:* ${ride.clientPhone}\n📍 *Origen:* ${ride.origin}\n🎯 *Destino:* ${ride.destination}\n📅 *Fecha:* ${ride.date}\n⏰ *Hora:* ${ride.time}\n🚗 *Vehículo:* ${vehicleIcon} ${ride.vehicle}\n👥 *Pasajeros:* ${ride.passengers}\n💰 *Tarifa estimada:* ${ride.totalEstimate} CUP (aprox)\n${ride.comments ? `📝 *Comentarios:* ${ride.comments}\n` : ''}\n📞 *El conductor interesado debe contactar al cliente directamente al número indicado.*\n\n✨ Viaje solicitado desde Holguín Transport. ¡Gracias!`;
+        let url = `https://wa.me/${WA_DRIVERS_NUMBER.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(message)}`;
+        window.open(url, '_blank');
+    }
+
+    function saveNewRide() {
+        const clientName = document.getElementById('clientName').value.trim();
+        const clientPhone = document.getElementById('clientPhone').value.trim();
+        const origin = document.getElementById('origin').value.trim();
+        const destination = document.getElementById('destination').value.trim();
+        const date = document.getElementById('rideDate').value;
+        const time = document.getElementById('rideTime').value;
+        const vehicle = selectedVehicle;
+        const passengers = parseInt(document.getElementById('passengers').value);
+        const comments = document.getElementById('comments').value.trim();
+        
+        if (!clientName) { alert("Por favor ingresa tu nombre"); return; }
+        if (!clientPhone) { alert("Por favor ingresa tu número de teléfono"); return; }
+        if (!origin) { alert("Indica el origen del viaje"); return; }
+        if (!destination) { alert("Indica el destino"); return; }
+        if (!date) { alert("Selecciona la fecha"); return; }
+        if (!time) { alert("Selecciona la hora"); return; }
+        
+        const maxPax = vehiclesData[vehicle].maxPassengers;
+        if (passengers > maxPax) {
+            alert(`El vehículo ${vehicle} solo permite hasta ${maxPax} pasajeros.`);
+            return;
+        }
+        
+        let totalEstimate = Math.round((getRandomBasePrice() * vehiclesData[vehicle].factor));
+        
+        const newRide = {
+            id: Date.now(),
+            clientName, clientPhone, origin, destination, date, time, vehicle, passengers, comments,
+            totalEstimate: totalEstimate,
+            timestamp: Date.now()
+        };
+        rides.push(newRide);
+        saveRides();
+        renderAll();
+        
+        sendRideToWhatsApp(newRide);
+        
+        // Limpiar campos de ubicación y comentarios
+        document.getElementById('origin').value = '';
+        document.getElementById('destination').value = '';
+        document.getElementById('comments').value = '';
+        document.getElementById('passengers').value = '1';
+        
+        vehicleDivs.forEach(d => d.classList.remove('selected'));
+        document.querySelector('.vehicle-option[data-vehicle="Carro"]').classList.add('selected');
+        selectedVehicle = "Carro";
+        updatePriceEstimate();
+        
+        alert("✅ Viaje solicitado. Los conductores recibirán el aviso por WhatsApp y te contactarán al número que proporcionaste.");
+    }
+
+    function renderPriceList() {
+        const container = document.getElementById('priceListContainer');
+        if (!container) return;
+        container.innerHTML = `<div style="font-weight:800; margin-bottom:12px;">💰 Tarifas de referencia (CUP)</div>`;
+        TARIFAS.forEach(t => {
+            container.innerHTML += `<div class="price-row"><span class="price-name">${t.name}</span><span class="price-amount">${t.price} CUP</span></div>`;
+        });
+        container.innerHTML += `<div style="margin-top:20px; font-weight:800;">🚗 Tipos de vehículo:</div>`;
+        for (const [vehiculo, data] of Object.entries(vehiclesData)) {
+            container.innerHTML += `<div class="price-row"><span class="price-name">${data.icon} ${vehiculo}</span><span class="price-amount">Cap. ${data.maxPassengers} pax | Factor ${data.factor}x</span></div>`;
+        }
+    }
+
+    function populateTimeOptions() {
+        const select = document.getElementById('rideTime');
+        select.innerHTML = '';
+        for (let h = 0; h < 24; h++) {
+            for (let m of ['00','30']) {
+                let timeStr = `${h.toString().padStart(2,'0')}:${m}`;
+                select.appendChild(new Option(timeStr, timeStr));
+            }
+        }
+        select.value = '09:00';
+    }
+
+    function escapeHtml(str) {
+        if(!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // INICIALIZAR
+    document.addEventListener('DOMContentLoaded', () => {
+        populateTimeOptions();
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('rideDate').value = today;
+        loadRidesFromStorage();
+        updatePriceEstimate();
+        
+        document.getElementById('saveRideBtn').addEventListener('click', saveNewRide);
+        
+        const tabs = document.querySelectorAll('.tab-btn');
+        tabs.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.getAttribute('data-tab');
+                document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+                document.getElementById(tabId).classList.add('active');
+                tabs.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                if (tabId === 'historial') renderRidesHistory();
+                if (tabId === 'precios') renderPriceList();
+            });
+        });
+        
+        document.getElementById('passengers').addEventListener('change', updatePriceEstimate);
+        
+        const passengersInput = document.getElementById('passengers');
+        passengersInput.max = vehiclesData["Carro"].maxPassengers;
+    });
+</script>
+</body>
+</html>
